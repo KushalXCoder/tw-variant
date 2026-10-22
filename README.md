@@ -16,6 +16,8 @@
 </p>
 
 Visit the NPM package here - https://www.npmjs.com/package/tw-variant
+</br>
+Docs - https://tw-variant-docs.vercel.app/
 
 <p>
   Web docs coming soon, till then refer the README below : )
