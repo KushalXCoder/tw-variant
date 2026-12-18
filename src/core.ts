@@ -30,9 +30,13 @@ export const hv = (classes: string, variant?: string): string => {
     if (!normalizedVariant) return tokens.join(" ");
     
     return tokens
-        .map(cl => `${normalizedVariant}:${cl}`)
+        .map(cl => applyVariant(cl, normalizedVariant))
         .join(" ")
 }
+
+/** Add a variant only when the class does not already start with it. */
+export const applyVariant = (className: string, variant: string): string =>
+    className.startsWith(`${variant}:`) ? className : `${variant}:${className}`;
 
 export const normalizeVariant = (variant: string): string =>
     variant

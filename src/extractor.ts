@@ -1,16 +1,10 @@
 import fs from 'fs';
 import path from 'path';
 import { glob } from 'glob';
+import { applyVariant, normalizeVariant } from './core';
 
 const SRC_GLOB = '**/*.{ts,tsx,js,jsx}'
 const OUT_FILE = path.resolve(process.cwd(), '.tw-variant-generated.txt')
-
-function normalizeVariant(variant: string): string {
-    return variant
-        .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-        .replace(/_/g, '-')
-        .toLowerCase()
-}
 
 function extractTvClassesFromFile(filePath: string): string[] {
     const code = fs.readFileSync(filePath, 'utf8')
@@ -36,11 +30,7 @@ function extractTvClassesFromFile(filePath: string): string[] {
                     classes.push(cls)
                 } else {
                     const normalizedVariant = normalizeVariant(variant)
-                    if (cls.startsWith(normalizedVariant + ':')) {
-                        classes.push(cls)
-                    } else {
-                        classes.push(`${normalizedVariant}:${cls}`)
-                    }
+                    classes.push(applyVariant(cls, normalizedVariant))
                 }
             }
         }
