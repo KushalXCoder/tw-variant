@@ -160,6 +160,13 @@ Group Tailwind classes by variant and return a single class string.
 
 **Note:** `tv` has no runtime dependencies and returns a plain class string.
 
+Classes that already start with the variant are kept as-is, so an existing prefix is not duplicated:
+
+```ts
+tv({ dark: "dark:bg-gray-900 text-white" });
+// "dark:bg-gray-900 dark:text-white"
+```
+
 ---
 
 ## Example
