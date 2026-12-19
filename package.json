@@ -40,7 +40,7 @@
   ],
   "scripts": {
     "build": "tsup src/index.ts src/cli.ts src/extractor.ts src/plugins/next.ts src/plugins/vite.ts --format cjs,esm --dts",
-    "test": "tsx test/index.test.ts",
+    "test": "tsx src/test/index.test.ts",
     "extract": "node extractor.cjs"
   },
   "devDependencies": {
