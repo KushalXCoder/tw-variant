@@ -44,14 +44,35 @@ export const normalizeVariant = (variant: string): string =>
         .replace(/_/g, "-")
         .toLowerCase();
 
-export const processTv = (config: Record<string, string>): string => {
-  const { base = "", ...variants } = config;
+export interface VariantConfig {
+    [key: string]: string | VariantConfig | undefined;
+    base?: string;
+}
 
-  const variantsResult = Object.entries(variants)
-    .map(([variant, classes]) => hv(classes, normalizeVariant(variant)))
-    .filter(Boolean)
-    .join(" ");
-    
-  if (base.trim() && variantsResult) return base.trim() + " " + variantsResult;
-  return base.trim() || variantsResult;
+export const processTv = (config: VariantConfig): string => {
+    const result: string[] = [];
+
+    const visit = (group: Record<string, string | VariantConfig | undefined>, variants: string[] = []): void => {
+        for (const [key, value] of Object.entries(group)) {
+            if (value === undefined) continue;
+            if (typeof value === "string") {
+                const classes = value.trim().split(/\s+/).filter(Boolean);
+                if (!variants.length && key === "base") {
+                    result.push(...classes);
+                } else {
+                    const prefix = (key === "base" ? variants : [...variants, normalizeVariant(key)])
+                        .filter(Boolean).join(":");
+                    result.push(...classes.map(className => applyVariant(className, prefix)));
+                }
+            } else {
+                const nextVariants = key === "base" && variants.length
+                    ? variants
+                    : [...variants, normalizeVariant(key)];
+                visit(value, nextVariants);
+            }
+        }
+    };
+
+    visit(config);
+    return result.join(" ");
 };
