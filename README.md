@@ -16,12 +16,24 @@
 </p>
 
 Visit the NPM package here - https://www.npmjs.com/package/tw-variant
+</br>
+Docs - https://tw-variant-docs.vercel.app/
+
+<p>
+  Web docs coming soon, till then refer the README below : )
+</p>
 
 </div>
 
 ---
 
-## Install
+<img width="1279" height="401" alt="image" src="https://github.com/user-attachments/assets/5938c0dc-7be5-4051-bae5-e5673766d27c" />
+
+---
+
+## Getting Started
+
+### 1. Install
 
 ```sh
 npm install tw-variant
@@ -174,6 +186,8 @@ clsx(isActive ? 'bg-blue-500' : 'bg-red-500');
 
 ## Scope
 
-- Supports Tailwind CSS v4+ and returns plain class strings; no SSR or runtime class evaluation is needed.
-- The `tv()` helper itself has no runtime dependencies. Extractor and framework integrations use package dependencies.
-- Does not conditionally select styles, merge conflicting utilities, validate Tailwind class names, or replace a `cn()` utility. Use `clsx` for conditions and `tailwind-merge` for conflict resolution.
+## What This Library Doesn't Do
+- Handle conditional classes (use `clsx` for that)
+- Resolve class conflicts (use `tailwind-merge` if needed)
+- Validate class names (Tailwind doesn't either)
+- Replace `cn()` — it's additive only
